@@ -1,5 +1,5 @@
 from csv_loader import csv_reader
-from vailidators import check_for_missing_data
+import vailidators
 def main():
     print("=================================\n")
     print("        CSV DATA QUALITY CHECKER       \n")
@@ -21,13 +21,45 @@ def main():
     print("Running indepth valadtion")
     print("===================================\n")
     print("Complete record check\n")
-    check_for_missing_data(file_data)
+    records_data_missing = vailidators.check_for_missing_data(file_data)
     if len (file_data) == 0:
         print("No records to check empty file")
     elif len (records_data_missing) > 0:
         print(f'Number of imcompleted records {len(records_data_missing)}')
     else:
         print("all records completed")
+
+    print("====================================\n")
+    print("checking for duplicate ids\n")
+    print("=====================================\n")
+    
+   
+
+    if len (file_data) == 0:
+        print("no coulumns to check")
+    else:
+        repeat = True
+        while repeat == True:
+            coulmn_name = input("what coulmun  are we checking")
+
+            if coulmn_name in file_data[0].keys():
+
+                duplicte_list = vailidators.check_for_duplicate_values(file_data,coulmn_name)
+
+                if not duplicte_list:
+                    print("no duplicates")
+                else:
+                    print(f'Duplicate id found{len(duplicte_list)}')
+                    for _ in duplicte_list:
+                        print(f'{_}\n')
+            else:
+                print("Invaild cloumn")
+
+
+            continue_checking = input("Would you like to check another column? (Y/N): ")
+
+            if continue_checking.upper() != "Y":
+                repeat = False
 
     
 if __name__ == "__main__":
