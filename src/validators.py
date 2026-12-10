@@ -22,8 +22,16 @@ def check_for_duplicate_values(file_data,coulmn_name):
     file_data_set = set()
 
     for i in file_data:
-        if i[coulmn_name] not in file_data_set:
-            file_data_set.add(i[coulmn_name])
+        if isinstance(i[coulmn_name], str):
+            value = i[coulmn_name].lower()
+        else:
+            value = i[coulmn_name]
+
+        if value is None or (isinstance(value, str) and value.strip() == ""):
+            continue   
+        
+        if value not in file_data_set:
+            file_data_set.add(value)
         else:
             duplicte_list.append(i)
 
