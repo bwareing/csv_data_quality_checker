@@ -10,8 +10,10 @@ def main():
     file_data = csv_reader(data_file)
     if len (file_data) == 0:
         print("file is empty")
+        return
     elif not file_data[0].keys():
         print("No coulumns found")
+        return
     else:
         print("good file\n")
         print(f'Total records {len(file_data)}\n')
@@ -36,20 +38,28 @@ def main():
    
 
     if len (file_data) == 0:
-        print("no coulumns to check")
+        print("no coulumns to check: ")
     else:
         repeat = True
         while repeat == True:
             coulmn_name = input("what coulmun  are we checking")
 
-            if coulmn_name in file_data[0].keys():
+            vaild_coulumn = None
 
-                duplicte_list = vailidators.check_for_duplicate_values(file_data,coulmn_name)
+            for coulmn in file_data[0].keys():
+
+                if coulmn.lower() == coulmn_name.lower():
+                    vaild_coulumn = coulmn
+                    break
+
+            if vaild_coulumn:
+
+                duplicte_list = vailidators.check_for_duplicate_values(file_data, vaild_coulumn)
 
                 if not duplicte_list:
                     print("no duplicates")
                 else:
-                    print(f'Duplicate id found{len(duplicte_list)}')
+                    print(f'Duplicate id found: {len(duplicte_list)}')
                     for _ in duplicte_list:
                         print(f'{_}\n')
             else:
